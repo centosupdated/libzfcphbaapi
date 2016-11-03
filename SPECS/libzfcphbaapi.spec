@@ -4,7 +4,7 @@ Name:           libzfcphbaapi
 Summary:        HBA API for the zFCP device driver
 Group:          System Environment/Libraries
 Version:        2.1
-Release:        4%{?dist}
+Release:        5%{?dist}
 License:        CPL
 URL:            http://www.ibm.com/developerworks/linux/linux390/zfcp-hbaapi.html
 # http://www.ibm.com/developerworks/linux/linux390/zfcp-hbaapi-%%{hbaapiver}.html
@@ -75,7 +75,7 @@ make EXTRA_CFLAGS="$RPM_OPT_FLAGS -fno-strict-aliasing"
 %install
 %makeinstall docdir=$RPM_BUILD_ROOT%{_docdir}/%{name}-%{version}
 # keep only html docs
-rm -rf $RPM_BUILD_ROOT%{_docdir}/%{srcname}-%{version}/latex
+rm -rf $RPM_BUILD_ROOT%{_docdir}/%{name}-%{version}/latex
 # remove unwanted files
 rm -f $RPM_BUILD_ROOT%{_libdir}/%{name}.*
 
@@ -102,6 +102,7 @@ grep -q -e "^libzfcphbaapi" /etc/hba.conf &&
 %{_mandir}/man8/zfcp_ping.8*
 %{_mandir}/man8/zfcp_show.8*
 %exclude %{_mandir}/man3/hbaapi.h.3*
+%exclude %{_docdir}/%{name}-%{version}/html
 
 %files docs
 %docdir %{_docdir}/%{name}-%{version}
@@ -109,6 +110,10 @@ grep -q -e "^libzfcphbaapi" /etc/hba.conf &&
 
 
 %changelog
+* Fri Mar 18 2016 Dan Horák <dhorak@redhat.com> - 2.1-5
+- do not include full docs in main package (#1076199)
+- Resolves: #1076199
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.1-4
 - Mass rebuild 2014-01-24
 
