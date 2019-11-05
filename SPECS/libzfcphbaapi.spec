@@ -3,8 +3,8 @@
 Name:           libzfcphbaapi
 Summary:        HBA API for the zFCP device driver
 Group:          System Environment/Libraries
-Version:        2.1.1
-Release:        8%{?dist}
+Version:        2.2.0
+Release:        1%{?dist}
 License:        CPL
 URL:            http://www.ibm.com/developerworks/linux/linux390/zfcp-hbaapi.html
 # http://www.ibm.com/developerworks/linux/linux390/zfcp-hbaapi-%%{hbaapiver}.html
@@ -13,6 +13,7 @@ Patch1:         %{srcname}-2.1.1-fedora.patch
 
 ExclusiveArch:  s390 s390x
 
+BuildRequires:  gcc
 BuildRequires:  automake
 BuildRequires:  doxygen
 BuildRequires:  libsysfs-devel
@@ -20,7 +21,7 @@ BuildRequires:  sg3_utils-devel
 BuildRequires:  libhbaapi-devel
 Requires:       libhbaapi
 Requires(post): grep
-Requires(postun): grep sed
+Requires(preun): grep sed
 Provides:       s390utils-libzfcphbaapi = 2:1.20.0-4
 Obsoletes:      s390utils-libzfcphbaapi <= 2:1.20.0-3
 
@@ -94,6 +95,10 @@ grep -q -e "^libzfcphbaapi" /etc/hba.conf &&
 
 
 %changelog
+* Wed Mar 20 2019 Dan Horák <dhorak@redhat.com> - 2.2.0-1
+- updated to 2.2.0 - add port speed capabilities
+- Resolves: #1612775
+
 * Thu Aug 03 2017 Fedora Release Engineering <releng@fedoraproject.org> - 2.1.1-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
 
